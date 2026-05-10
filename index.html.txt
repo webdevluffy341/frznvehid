@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTA San Andreas Car IDs</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827, #050505 70%);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #00ff88, #00ccff, #00ff88);
+      background-size: 300% 300%;
+      animation: glowFlow 6s ease infinite;
+      padding: 25px;
+      text-align: center;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: white;
+      text-shadow: 0 0 15px rgba(255,255,255,0.8);
+      box-shadow: 0 0 30px rgba(0,255,136,0.5);
+      border-bottom: 3px solid #00ff88;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin: 25px 15px;
+    }
+
+    .search-box input {
+      width: 100%;
+      max-width: 500px;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      outline: none;
+      background: rgba(20,20,20,0.95);
+      color: white;
+      font-size: 16px;
+      border: 2px solid #00ff88;
+      box-shadow: 0 0 15px rgba(0,255,136,0.25);
+      transition: 0.3s ease;
+    }
+
+    .search-box input:focus {
+      transform: scale(1.03);
+      box-shadow: 0 0 25px rgba(0,255,136,0.7);
+    }
+
+    .cars-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      animation: fadeIn 1s ease;
+    }
+
+    .car-card {
+      background: rgba(15,15,15,0.95);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: 0.35s ease;
+      border: 2px solid rgba(0,255,136,0.15);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      position: relative;
+      backdrop-filter: blur(10px);
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    .car-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: #00ff88;
+      box-shadow: 0 0 30px rgba(0,255,136,0.7);
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #000;
+      transition: 0.5s ease;
+    }
+
+    .car-card:hover img {
+      transform: scale(1.08);
+      filter: brightness(1.1);
+    }
+
+    .car-info {
+      padding: 18px;
+      position: relative;
+    }
+
+    .car-name {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: #00ff88;
+      text-shadow: 0 0 10px rgba(0,255,136,0.6);
+    }
+
+    .car-id {
+      font-size: 18px;
+      color: #e5e5e5;
+      background: rgba(0,255,136,0.08);
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: inline-block;
+      border: 1px solid rgba(0,255,136,0.25);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #aaa;
+      font-size: 15px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 20px;
+    }
+
+    @keyframes glowFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatCard {
+      0% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+      100% {
+        transform: translateY(0px);
+      }
+    }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @media(max-width: 600px) {
+      header {
+        font-size: 24px;
+      }
+
+      .car-card img {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    FROZEN CUSTOMS • GTA SA IDS
+  </header>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search vehicle name or ID...">
+  </div>
+
+  <div class="cars-container" id="carsContainer"></div>
+
+  <footer>
+    GTA San Andreas Vehicle ID List • Frozen Customs Style
+  </footer>
+
+  <script>
+    const cars = [
+  { id: 400, name: "Landstalker", image: "https://gtawiki.b-cdn.net/images/8/87/Landstalker-GTASA-front.jpg" },
+  { id: 401, name: "Bravura", image: "https://gtawiki.b-cdn.net/images/e/e1/Bravura-GTASA-front.jpg" },
+  { id: 402, name: "Buffalo", image: "https://gtawiki.b-cdn.net/images/0/09/Buffalo-GTASA-front.jpg" },
+  { id: 403, name: "Linerunner", image: "https://gtawiki.b-cdn.net/images/6/67/Linerunner-GTASA-front.jpg" },
+  { id: 404, name: "Perennial", image: "https://gtawiki.b-cdn.net/images/6/61/Perennial-GTASA-front.jpg" },
+  { id: 405, name: "Sentinel", image: "https://gtawiki.b-cdn.net/images/0/01/Sentinel-GTASA-front.jpg" },
+  { id: 406, name: "Dumper", image: "https://gtawiki.b-cdn.net/images/d/d0/Dumper-GTASA-front.jpg" },
+  { id: 407, name: "Firetruck", image: "https://gtawiki.b-cdn.net/images/4/49/Firetruck-GTASA-front.jpg" },
+  { id: 408, name: "Trashmaster", image: "https://gtawiki.b-cdn.net/images/3/34/Trashmaster-GTASA-front.jpg" },
+  { id: 409, name: "Stretch", image: "https://gtawiki.b-cdn.net/images/4/48/Stretch-GTASA-front.jpg" },
+  { id: 410, name: "Manana", image: "https://gtawiki.b-cdn.net/images/4/48/Manana-GTASA-front.jpg" },
+  { id: 411, name: "Infernus", image: "https://gtawiki.b-cdn.net/images/8/8d/Infernus-GTASA-front.jpg" },
+  { id: 412, name: "Voodoo", image: "https://gtawiki.b-cdn.net/images/0/02/Voodoo-GTASA-front.jpg" },
+  { id: 413, name: "Pony", image: "https://gtawiki.b-cdn.net/images/b/b5/Pony-GTASA-front.jpg" },
+  { id: 414, name: "Mule", image: "https://gtawiki.b-cdn.net/images/d/db/Mule-GTASA-front.jpg" },
+  { id: 415, name: "Cheetah", image: "https://gtawiki.b-cdn.net/images/7/7d/Cheetah-GTASA-front.jpg" },
+  { id: 416, name: "Ambulance", image: "https://gtawiki.b-cdn.net/images/0/0f/Ambulance-GTASA-front.jpg" },
+  { id: 417, name: "Leviathan", image: "https://gtawiki.b-cdn.net/images/f/fc/Leviathan-GTASA-front.jpg" },
+  { id: 418, name: "Moonbeam", image: "https://gtawiki.b-cdn.net/images/e/e5/Moonbeam-GTASA-front.jpg" },
+  { id: 419, name: "Esperanto", image: "https://gtawiki.b-cdn.net/images/f/f2/Esperanto-GTASA-front.jpg" },
+  { id: 420, name: "Taxi", image: "https://gtawiki.b-cdn.net/images/1/1e/Taxi-GTASA-front.jpg" },
+  { id: 421, name: "Washington", image: "https://gtawiki.b-cdn.net/images/8/8e/Washington-GTASA-front.jpg" },
+  { id: 422, name: "Bobcat", image: "https://gtawiki.b-cdn.net/images/4/4e/Bobcat-GTASA-front.jpg" },
+  { id: 423, name: "Mr Whoopee", image: "https://gtawiki.b-cdn.net/images/3/35/MrWhoopee-GTASA-front.jpg" },
+  { id: 424, name: "BF Injection", image: "https://gtawiki.b-cdn.net/images/7/7e/BFInjection-GTASA-front.jpg" },
+  { id: 426, name: "Premier", image: "https://gtawiki.b-cdn.net/images/0/06/Premier-GTASA-front.jpg" },
+  { id: 429, name: "Banshee", image: "https://gtawiki.b-cdn.net/images/9/97/Banshee-GTASA-front.jpg" },
+  { id: 436, name: "Previon", image: "https://gtawiki.b-cdn.net/images/4/48/Previon-GTASA-front.jpg" },
+  { id: 439, name: "Stallion", image: "https://gtawiki.b-cdn.net/images/e/e9/Stallion-GTASA-front.jpg" },
+  { id: 445, name: "Admiral", image: "https://gtawiki.b-cdn.net/images/e/e1/Admiral-GTASA-front.jpg" },
+  { id: 451, name: "Turismo", image: "https://gtawiki.b-cdn.net/images/e/ec/Turismo-GTASA-front.jpg" },
+  { id: 458, name: "Solair", image: "https://gtawiki.b-cdn.net/images/1/1d/Solair-GTASA-front.jpg" },
+  { id: 466, name: "Glendale", image: "https://gtawiki.b-cdn.net/images/0/0f/Glendale-GTASA-front.jpg" },
+  { id: 467, name: "Oceanic", image: "https://gtawiki.b-cdn.net/images/6/65/Oceanic-GTASA-front.jpg" },
+  { id: 474, name: "Hermes", image: "https://gtawiki.b-cdn.net/images/8/89/Hermes-GTASA-front.jpg" },
+  { id: 475, name: "Sabre", image: "https://gtawiki.b-cdn.net/images/e/e0/Sabre-GTASA-front.jpg" },
+  { id: 477, name: "ZR-350", image: "https://gtawiki.b-cdn.net/images/7/79/ZR350-GTASA-front.jpg" },
+  { id: 480, name: "Comet", image: "https://gtawiki.b-cdn.net/images/f/f6/Comet-GTASA-front.jpg" },
+  { id: 489, name: "Rancher", image: "https://gtawiki.b-cdn.net/images/7/7f/Rancher-GTASA-front.jpg" },
+  { id: 491, name: "Virgo", image: "https://gtawiki.b-cdn.net/images/2/2f/Virgo-GTASA-front.jpg" },
+  { id: 492, name: "Greenwood", image: "https://gtawiki.b-cdn.net/images/5/53/Greenwood-GTASA-front.jpg" },
+  { id: 496, name: "Blista Compact", image: "https://gtawiki.b-cdn.net/images/5/5d/BlistaCompact-GTASA-front.jpg" },
+  { id: 500, name: "Mesa", image: "https://gtawiki.b-cdn.net/images/2/20/Mesa-GTASA-front.jpg" },
+  { id: 506, name: "Super GT", image: "https://gtawiki.b-cdn.net/images/3/31/SuperGT-GTASA-front.jpg" },
+  { id: 507, name: "Elegant", image: "https://gtawiki.b-cdn.net/images/e/e5/Elegant-GTASA-front.jpg" },
+  { id: 516, name: "Nebula", image: "https://gtawiki.b-cdn.net/images/f/f0/Nebula-GTASA-front.jpg" },
+  { id: 517, name: "Majestic", image: "https://gtawiki.b-cdn.net/images/8/82/Majestic-GTASA-front.jpg" },
+  { id: 518, name: "Buccaneer", image: "https://gtawiki.b-cdn.net/images/e/e4/Buccaneer-GTASA-front.jpg" },
+  { id: 526, name: "Fortune", image: "https://gtawiki.b-cdn.net/images/2/22/Fortune-GTASA-front.jpg" },
+  { id: 527, name: "Cadrona", image: "https://gtawiki.b-cdn.net/images/f/f2/Cadrona-GTASA-front.jpg" },
+  { id: 529, name: "Willard", image: "https://gtawiki.b-cdn.net/images/5/5e/Willard-GTASA-front.jpg" },
+  { id: 533, name: "Feltzer", image: "https://gtawiki.b-cdn.net/images/6/6d/Feltzer-GTASA-front.jpg" },
+  { id: 534, name: "Remington", image: "https://gtawiki.b-cdn.net/images/0/08/Remington-GTASA-front.jpg" },
+  { id: 535, name: "Slamvan", image: "https://gtawiki.b-cdn.net/images/3/3a/Slamvan-GTASA-front.jpg" },
+  { id: 536, name: "Blade", image: "https://gtawiki.b-cdn.net/images/5/50/Blade-GTASA-front.jpg" },
+  { id: 540, name: "Vincent", image: "https://gtawiki.b-cdn.net/images/8/89/Vincent-GTASA-front.jpg" },
+  { id: 541, name: "Bullet", image: "https://gtawiki.b-cdn.net/images/0/0b/Bullet-GTASA-front.jpg" },
+  { id: 542, name: "Clover", image: "https://gtawiki.b-cdn.net/images/9/9c/Clover-GTASA-front.jpg" },
+  { id: 545, name: "Hustler", image: "https://gtawiki.b-cdn.net/images/e/e9/Hustler-GTASA-front.jpg" },
+  { id: 546, name: "Intruder", image: "https://gtawiki.b-cdn.net/images/8/83/Intruder-GTASA-front.jpg" },
+  { id: 547, name: "Primo", image: "https://gtawiki.b-cdn.net/images/4/48/Primo-GTASA-front.jpg" },
+  { id: 549, name: "Tampa", image: "https://gtawiki.b-cdn.net/images/e/e3/Tampa-GTASA-front.jpg" },
+  { id: 550, name: "Sunrise", image: "https://gtawiki.b-cdn.net/images/8/8f/Sunrise-GTASA-front.jpg" },
+  { id: 551, name: "Merit", image: "https://gtawiki.b-cdn.net/images/0/0c/Merit-GTASA-front.jpg" },
+  { id: 558, name: "Uranus", image: "https://gtawiki.b-cdn.net/images/5/5e/Uranus-GTASA-front.jpg" },
+  { id: 559, name: "Jester", image: "https://gtawiki.b-cdn.net/images/5/51/Jester-GTASA-front.jpg" },
+  { id: 560, name: "Sultan", image: "https://gtawiki.b-cdn.net/images/a/a6/Sultan-GTASA-front.jpg" },
+  { id: 561, name: "Stratum", image: "https://gtawiki.b-cdn.net/images/e/e4/Stratum-GTASA-front.jpg" },
+  { id: 562, name: "Elegy", image: "https://gtawiki.b-cdn.net/images/9/9d/Elegy-GTASA-front.jpg" },
+  { id: 565, name: "Flash", image: "https://gtawiki.b-cdn.net/images/0/00/Flash-GTASA-front.jpg" },
+  { id: 566, name: "Tahoma", image: "https://gtawiki.b-cdn.net/images/0/08/Tahoma-GTASA-front.jpg" },
+  { id: 567, name: "Savanna", image: "https://gtawiki.b-cdn.net/images/9/96/Savanna-GTASA-front.jpg" },
+  { id: 575, name: "Broadway", image: "https://gtawiki.b-cdn.net/images/7/70/Broadway-GTASA-front.jpg" },
+  { id: 576, name: "Tornado", image: "https://gtawiki.b-cdn.net/images/3/37/Tornado-GTASA-front.jpg" },
+  { id: 580, name: "Stafford", image: "https://gtawiki.b-cdn.net/images/2/2f/Stafford-GTASA-front.jpg" },
+  { id: 585, name: "Emperor", image: "https://gtawiki.b-cdn.net/images/8/84/Emperor-GTASA-front.jpg" },
+  { id: 587, name: "Euros", image: "https://gtawiki.b-cdn.net/images/5/56/Euros-GTASA-front.jpg" },
+  { id: 589, name: "Club", image: "https://gtawiki.b-cdn.net/images/f/f9/Club-GTASA-front.jpg" },
+  { id: 596, name: "Police LS", image: "https://gtawiki.b-cdn.net/images/9/98/PoliceLS-GTASA-front.jpg" },
+  { id: 597, name: "Police SF", image: "https://gtawiki.b-cdn.net/images/f/f1/PoliceSF-GTASA-front.jpg" },
+  { id: 598, name: "Police LV", image: "https://gtawiki.b-cdn.net/images/9/93/PoliceLV-GTASA-front.jpg" },
+  { id: 602, name: "Alpha", image: "https://gtawiki.b-cdn.net/images/c/c4/Alpha-GTASA-front.jpg" },
+  { id: 603, name: "Phoenix", image: "https://gtawiki.b-cdn.net/images/e/e7/Phoenix-GTASA-front.jpg" }
+];
+
+    const carsContainer = document.getElementById("carsContainer");
+    const searchInput = document.getElementById("searchInput");
+
+    function displayCars(carList) {
+      carsContainer.innerHTML = "";
+
+      if (carList.length === 0) {
+        carsContainer.innerHTML = "<h2 style='text-align:center;width:100%;color:#888;'>No vehicles found</h2>";
+        return;
+      }
+
+      carList.forEach(car => {
+        const card = document.createElement("div");
+        card.className = "car-card";
+
+        card.innerHTML = `
+          <img src="${car.image}" alt="${car.name}">
+          <div class="car-info">
+            <div class="car-name">${car.name}</div>
+            <div class="car-id">Vehicle ID: ${car.id}</div>
+          </div>
+        `;
+
+        carsContainer.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", () => {
+      const value = searchInput.value.toLowerCase();
+
+      const filtered = cars.filter(car =>
+        car.name.toLowerCase().includes(value) ||
+        car.id.toString().includes(value)
+      );
+
+      displayCars(filtered);
+    });
+
+    displayCars(cars);
+  </script>
+
+</body>
+</html>
